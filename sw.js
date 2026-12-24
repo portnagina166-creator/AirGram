@@ -14,7 +14,7 @@ self.addEventListener("notificationclick", e => {
           return c.focus();
         }
       }
-      return self.clients.openWindow("./");
+      return self.clients.openWindow(new URL("./", self.registration.scope).href);
     })
   );
 });
